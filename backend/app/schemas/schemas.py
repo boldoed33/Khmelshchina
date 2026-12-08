@@ -4,7 +4,6 @@ from pydantic import BaseModel, EmailStr, Field
 from app.models.models import UserRole, BeerSeries, TapStatus, OrderStatus
 
 
-
 class UserCreate(BaseModel):
     username: str = Field(..., min_length=3, max_length=50)
     email: EmailStr
@@ -32,7 +31,6 @@ class Token(BaseModel):
     access_token: str
     token_type: str = "bearer"
     user: UserOut
-
 
 
 class ReviewCreate(BaseModel):
@@ -92,7 +90,6 @@ class BeerOut(BeerBase):
         from_attributes = True
 
 
-
 class TapBeerShort(BaseModel):
     id: int
     name: str
@@ -129,15 +126,16 @@ class TapUpdate(BaseModel):
     status: Optional[TapStatus] = None
 
 
-
 class OrderItemCreate(BaseModel):
     beer_id: int
-    volume_l: float = Field(..., gt=0)  
+    volume_l: float = Field(..., gt=0)
     quantity: int = Field(..., ge=1, le=20)
 
 
 import re
 from pydantic import BaseModel, EmailStr, Field, field_validator
+
+
 class OrderCreate(BaseModel):
     customer_name: str = Field(..., min_length=2, max_length=50)
     customer_phone: str = Field(..., min_length=11, max_length=18)
@@ -157,9 +155,10 @@ class OrderCreate(BaseModel):
     def validate_phone(cls, v: str) -> str:
         digits = re.sub(r"\D", "", v)
         if len(digits) != 11 or digits[0] not in ("7", "8"):
-            raise ValueError("Введите корректный 11-значный номер телефона (начинается с +7 или 8)")
+            raise ValueError(
+                "Введите корректный 11-значный номер телефона (начинается с +7 или 8)"
+            )
         return f"+7 ({digits[1:4]}) {digits[4:7]}-{digits[7:9]}-{digits[9:11]}"
-
 
 
 class OrderItemOut(BaseModel):

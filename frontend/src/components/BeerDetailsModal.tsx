@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, Star, Send, MessageSquare } from 'lucide-react';
-import { Beer, Review } from '../types';
-import { api } from '../api/client';
-import { useStore } from '../store/useStore';
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X, Star, Send, MessageSquare } from "lucide-react";
+import { Beer, Review } from "../types";
+import { api } from "../api/client";
+import { useStore } from "../store/useStore";
 
 interface BeerDetailsModalProps {
   beer: Beer | null;
@@ -14,19 +14,25 @@ interface BeerDetailsModalProps {
 const getBeerPhoto = (beer: Beer): string => {
   const s = `${beer.slug} ${beer.style} ${beer.name}`.toLowerCase();
 
-  if (s.includes('stout') || s.includes('4090')) return '/beers/stout.jpg';
-  if (s.includes('neipa') || s.includes('4080')) return '/beers/neipa.jpg';
-  if (s.includes('sour') || s.includes('mango') || s.includes('4070')) return '/beers/sour.jpg';
-  if (s.includes('pilsner') || s.includes('1080')) return '/beers/pilsner.jpg';
-  if (s.includes('hefeweizen') || s.includes('wheat') || s.includes('1660')) return '/beers/wheat.jpg';
-  return '/beers/ipa.jpg';
+  if (s.includes("stout") || s.includes("4090")) return "/beers/stout.jpg";
+  if (s.includes("neipa") || s.includes("4080")) return "/beers/neipa.jpg";
+  if (s.includes("sour") || s.includes("mango") || s.includes("4070"))
+    return "/beers/sour.jpg";
+  if (s.includes("pilsner") || s.includes("1080")) return "/beers/pilsner.jpg";
+  if (s.includes("hefeweizen") || s.includes("wheat") || s.includes("1660"))
+    return "/beers/wheat.jpg";
+  return "/beers/ipa.jpg";
 };
 
-export const BeerDetailsModal: React.FC<BeerDetailsModalProps> = ({ beer, onClose, onReviewAdded }) => {
+export const BeerDetailsModal: React.FC<BeerDetailsModalProps> = ({
+  beer,
+  onClose,
+  onReviewAdded,
+}) => {
   const { user, setIsAuthOpen } = useStore();
   const [reviews, setReviews] = useState<Review[]>([]);
   const [rating, setRating] = useState(5);
-  const [comment, setComment] = useState('');
+  const [comment, setComment] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -43,9 +49,12 @@ export const BeerDetailsModal: React.FC<BeerDetailsModalProps> = ({ beer, onClos
     if (!beer || !comment.trim()) return;
     setLoading(true);
     try {
-      const res = await api.post<Review>(`/beers/${beer.id}/reviews`, { rating, comment });
+      const res = await api.post<Review>(`/beers/${beer.id}/reviews`, {
+        rating,
+        comment,
+      });
       setReviews([res.data, ...reviews]);
-      setComment('');
+      setComment("");
       onReviewAdded();
     } catch (err) {
       console.error(err);
@@ -72,7 +81,6 @@ export const BeerDetailsModal: React.FC<BeerDetailsModalProps> = ({ beer, onClos
             exit={{ scale: 0.92, opacity: 0 }}
             className="relative z-10 w-full max-w-2xl bg-[#141414] border border-[#262626] rounded-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col"
           >
-            
             <div className="relative h-56 w-full bg-black shrink-0 overflow-hidden border-b border-[#262626]">
               <img
                 src={getBeerPhoto(beer)}
@@ -98,18 +106,23 @@ export const BeerDetailsModal: React.FC<BeerDetailsModalProps> = ({ beer, onClos
               </div>
             </div>
 
-
             <div className="p-6 overflow-y-auto space-y-6">
-              <p className="text-sm text-white leading-relaxed">{beer.description}</p>
+              <p className="text-sm text-white leading-relaxed">
+                {beer.description}
+              </p>
 
               <div className="grid grid-cols-4 gap-3 bg-black border border-[#262626] rounded-xl p-3.5 text-center font-mono">
                 <div>
                   <div className="text-[10px] text-white">КРЕПОСТЬ</div>
-                  <div className="text-sm font-bold text-white">{beer.abv}%</div>
+                  <div className="text-sm font-bold text-white">
+                    {beer.abv}%
+                  </div>
                 </div>
                 <div>
                   <div className="text-[10px] text-white">ГОРЕЧЬ</div>
-                  <div className="text-sm font-bold text-[#76B900]">{beer.ibu} IBU</div>
+                  <div className="text-sm font-bold text-[#76B900]">
+                    {beer.ibu} IBU
+                  </div>
                 </div>
                 <div>
                   <div className="text-[10px] text-white">ПЛОТНОСТЬ</div>
@@ -117,7 +130,9 @@ export const BeerDetailsModal: React.FC<BeerDetailsModalProps> = ({ beer, onClos
                 </div>
                 <div>
                   <div className="text-[10px] text-white">НА СКЛАДЕ</div>
-                  <div className="text-sm font-bold text-white">{beer.stock_liters} л</div>
+                  <div className="text-sm font-bold text-white">
+                    {beer.stock_liters} л
+                  </div>
                 </div>
               </div>
 
@@ -129,9 +144,14 @@ export const BeerDetailsModal: React.FC<BeerDetailsModalProps> = ({ beer, onClos
                 </h3>
 
                 {user ? (
-                  <form onSubmit={handleSubmit} className="bg-black border border-[#262626] rounded-xl p-4 space-y-3">
+                  <form
+                    onSubmit={handleSubmit}
+                    className="bg-black border border-[#262626] rounded-xl p-4 space-y-3"
+                  >
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono text-white">ОЦЕНКА:</span>
+                      <span className="text-xs font-mono text-white">
+                        ОЦЕНКА:
+                      </span>
                       {[1, 2, 3, 4, 5].map((num) => (
                         <button
                           type="button"
@@ -141,7 +161,9 @@ export const BeerDetailsModal: React.FC<BeerDetailsModalProps> = ({ beer, onClos
                         >
                           <Star
                             className={`w-5 h-5 ${
-                              num <= rating ? 'text-[#76B900] fill-[#76B900]' : 'text-white/30'
+                              num <= rating
+                                ? "text-[#76B900] fill-[#76B900]"
+                                : "text-white/30"
                             }`}
                           />
                         </button>
@@ -169,7 +191,9 @@ export const BeerDetailsModal: React.FC<BeerDetailsModalProps> = ({ beer, onClos
                   </form>
                 ) : (
                   <div className="p-3.5 rounded-xl bg-black border border-[#262626] flex items-center justify-between text-xs">
-                    <span className="text-white">Войдите в аккаунт, чтобы оставить отзыв и оценку.</span>
+                    <span className="text-white">
+                      Войдите в аккаунт, чтобы оставить отзыв и оценку.
+                    </span>
                     <button
                       onClick={() => {
                         onClose();
@@ -189,16 +213,26 @@ export const BeerDetailsModal: React.FC<BeerDetailsModalProps> = ({ beer, onClos
                     </p>
                   ) : (
                     reviews.map((rev) => (
-                      <div key={rev.id} className="bg-black/70 border border-[#262626] rounded-xl p-3.5 space-y-1">
+                      <div
+                        key={rev.id}
+                        className="bg-black/70 border border-[#262626] rounded-xl p-3.5 space-y-1"
+                      >
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-[#76B900]">{rev.username}</span>
+                          <span className="text-xs font-bold text-[#76B900]">
+                            {rev.username}
+                          </span>
                           <div className="flex items-center gap-0.5">
                             {Array.from({ length: rev.rating }).map((_, i) => (
-                              <Star key={i} className="w-3.5 h-3.5 text-[#76B900] fill-[#76B900]" />
+                              <Star
+                                key={i}
+                                className="w-3.5 h-3.5 text-[#76B900] fill-[#76B900]"
+                              />
                             ))}
                           </div>
                         </div>
-                        <p className="text-xs text-white leading-relaxed">{rev.comment}</p>
+                        <p className="text-xs text-white leading-relaxed">
+                          {rev.comment}
+                        </p>
                       </div>
                     ))
                   )}

@@ -1,11 +1,21 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ShoppingBag, User, LogOut, Cpu, ShieldAlert, Menu, Droplets, Dices, Activity } from 'lucide-react';
-import { useStore } from '../store/useStore';
+import React from "react";
+import { motion } from "framer-motion";
+import {
+  ShoppingBag,
+  User,
+  LogOut,
+  Cpu,
+  ShieldAlert,
+  Menu,
+  Droplets,
+  Dices,
+  Activity,
+} from "lucide-react";
+import { useStore } from "../store/useStore";
 
 interface NavbarProps {
-  activeTab: 'home' | 'builder' | 'profile' | 'admin';
-  setActiveTab: (tab: 'home' | 'builder' | 'profile' | 'admin') => void;
+  activeTab: "home" | "builder" | "profile" | "admin";
+  setActiveTab: (tab: "home" | "builder" | "profile" | "admin") => void;
   onOpenMenu: () => void;
   onOpenOverlay: () => void;
   onOpenSlots: () => void;
@@ -25,7 +35,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header className="sticky top-0 z-40 bg-[#0B0B0B]/85 backdrop-blur-md border-b border-[#262626]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
         <button
-          onClick={() => setActiveTab('home')}
+          onClick={() => setActiveTab("home")}
           className="flex items-center gap-3 group text-left shrink-0"
         >
           <div className="w-11 h-11 rounded-xl overflow-hidden border border-[#76B900]/50 group-hover:border-[#76B900] group-hover:shadow-nv-glow transition-all bg-black flex items-center justify-center">
@@ -34,7 +44,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               alt="Хмельщина"
               className="w-full h-full object-cover"
               onError={(e) => {
-                (e.currentTarget as HTMLImageElement).style.display = 'none';
+                (e.currentTarget as HTMLImageElement).style.display = "none";
               }}
             />
           </div>
@@ -47,29 +57,31 @@ export const Navbar: React.FC<NavbarProps> = ({
                 DEV
               </span>
             </div>
-            <p className="text-[11px] text-white font-mono">ТРАССИРОВКА ВКУСА v2.6</p>
+            <p className="text-[11px] text-white font-mono">
+              ТРАССИРОВКА ВКУСА v2.6
+            </p>
           </div>
         </button>
 
         <nav className="hidden md:flex items-center gap-2 bg-[#141414] p-1.5 rounded-xl border border-[#262626]">
           {[
-            { id: 'home', label: 'Витрина и Краны', icon: Droplets },
-            { id: 'builder', label: 'Конструктор бокса', icon: Cpu },
+            { id: "home", label: "Витрина и Краны", icon: Droplets },
+            { id: "builder", label: "Конструктор бокса", icon: Cpu },
           ].map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
             return (
               <button
                 key={item.id}
-                onClick={() => setActiveTab(item.id as 'home' | 'builder')}
+                onClick={() => setActiveTab(item.id as "home" | "builder")}
                 className={`relative px-4 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2 ${
-                  isActive ? 'text-black' : 'text-white hover:text-[#76B900]'
+                  isActive ? "text-black" : "text-white hover:text-[#76B900]"
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="nav-pill"
-                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     className="absolute inset-0 bg-[#76B900] rounded-lg"
                   />
                 )}
@@ -89,14 +101,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             Хмель-Казино
           </button>
 
-          {user?.role === 'admin' && (
+          {user?.role === "admin" && (
             <button
-              onClick={() => setActiveTab('admin')}
+              onClick={() => setActiveTab("admin")}
               className={`relative px-4 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-1.5 ${
-                activeTab === 'admin' ? 'text-black' : 'text-amber-400 hover:text-amber-300'
+                activeTab === "admin"
+                  ? "text-black"
+                  : "text-amber-400 hover:text-amber-300"
               }`}
             >
-              {activeTab === 'admin' && (
+              {activeTab === "admin" && (
                 <motion.div
                   layoutId="nav-pill"
                   className="absolute inset-0 bg-amber-400 rounded-lg"
@@ -114,11 +128,11 @@ export const Navbar: React.FC<NavbarProps> = ({
           {user ? (
             <div className="flex items-center gap-2">
               <button
-                onClick={() => setActiveTab('profile')}
+                onClick={() => setActiveTab("profile")}
                 className={`px-3 py-2 rounded-xl border text-sm font-medium flex items-center gap-2 transition-all ${
-                  activeTab === 'profile'
-                    ? 'border-[#76B900] bg-[#76B900]/10 text-[#76B900]'
-                    : 'border-[#262626] bg-[#141414] text-white hover:border-[#76B900]/50'
+                  activeTab === "profile"
+                    ? "border-[#76B900] bg-[#76B900]/10 text-[#76B900]"
+                    : "border-[#262626] bg-[#141414] text-white hover:border-[#76B900]/50"
                 }`}
               >
                 <User className="w-4 h-4 text-[#76B900]" />

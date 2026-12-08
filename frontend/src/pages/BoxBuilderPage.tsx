@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Cpu, Plus, Trash2, ShoppingBag, Sparkles } from 'lucide-react';
-import { Beer } from '../types';
-import { useStore } from '../store/useStore';
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { Cpu, Plus, Trash2, ShoppingBag, Sparkles } from "lucide-react";
+import { Beer } from "../types";
+import { useStore } from "../store/useStore";
 
 interface BoxBuilderPageProps {
   beers: Beer[];
@@ -38,14 +38,20 @@ export const BoxBuilderPage: React.FC<BoxBuilderPageProps> = ({ beers }) => {
   const filledBeers = slots.filter((s): s is Beer => s !== null);
   const isComplete = filledBeers.length === boxSize;
 
-  
   const avgAbv = filledBeers.length
-    ? (filledBeers.reduce((acc, b) => acc + b.abv, 0) / filledBeers.length).toFixed(1)
-    : '0.0';
+    ? (
+        filledBeers.reduce((acc, b) => acc + b.abv, 0) / filledBeers.length
+      ).toFixed(1)
+    : "0.0";
   const avgIbu = filledBeers.length
-    ? Math.round(filledBeers.reduce((acc, b) => acc + b.ibu, 0) / filledBeers.length)
+    ? Math.round(
+        filledBeers.reduce((acc, b) => acc + b.ibu, 0) / filledBeers.length,
+      )
     : 0;
-  const rawPrice = filledBeers.reduce((acc, b) => acc + Math.round(b.price_per_liter * 0.5), 0);
+  const rawPrice = filledBeers.reduce(
+    (acc, b) => acc + Math.round(b.price_per_liter * 0.5),
+    0,
+  );
   const finalPrice = isComplete ? Math.round(rawPrice * 0.9) : rawPrice;
 
   const handleSendBoxToCart = () => {
@@ -61,7 +67,9 @@ export const BoxBuilderPage: React.FC<BoxBuilderPageProps> = ({ beers }) => {
             <Cpu className="w-4 h-4" />
             КОНФИГУРАТОР ДЕГУСТАЦИОННОЙ СИСТЕМЫ
           </div>
-          <h1 className="text-3xl font-black uppercase">Сборка кастомного бокса (по 0.5 л)</h1>
+          <h1 className="text-3xl font-black uppercase">
+            Сборка кастомного бокса (по 0.5 л)
+          </h1>
         </div>
 
         <div className="flex gap-2 bg-[#141414] p-1.5 rounded-xl border border-[#262626]">
@@ -70,7 +78,9 @@ export const BoxBuilderPage: React.FC<BoxBuilderPageProps> = ({ beers }) => {
               key={size}
               onClick={() => handleSizeChange(size as 4 | 6)}
               className={`px-4 py-2 rounded-lg font-mono text-xs font-bold transition-all ${
-                boxSize === size ? 'bg-[#76B900] text-black' : 'text-gray-400 hover:text-white'
+                boxSize === size
+                  ? "bg-[#76B900] text-black"
+                  : "text-gray-400 hover:text-white"
               }`}
             >
               Корпус на {size} слота (-10%)
@@ -80,7 +90,6 @@ export const BoxBuilderPage: React.FC<BoxBuilderPageProps> = ({ beers }) => {
       </div>
 
       <div className="grid lg:grid-cols-12 gap-8">
-        
         <div className="lg:col-span-7 space-y-6">
           <div className="bg-[#141414] border border-[#262626] rounded-2xl p-6">
             <div className="flex items-center justify-between mb-4">
@@ -100,8 +109,8 @@ export const BoxBuilderPage: React.FC<BoxBuilderPageProps> = ({ beers }) => {
                   key={idx}
                   className={`h-28 rounded-xl border-2 border-dashed p-4 flex items-center justify-between transition-all ${
                     slotBeer
-                      ? 'bg-black border-[#76B900] shadow-nv-glow'
-                      : 'bg-black/40 border-[#262626]'
+                      ? "bg-black border-[#76B900] shadow-nv-glow"
+                      : "bg-black/40 border-[#262626]"
                   }`}
                 >
                   {slotBeer ? (
@@ -110,7 +119,9 @@ export const BoxBuilderPage: React.FC<BoxBuilderPageProps> = ({ beers }) => {
                         <div className="text-[10px] font-mono font-bold text-[#76B900]">
                           СЛОТ {idx + 1} • {slotBeer.series}
                         </div>
-                        <div className="font-bold text-sm text-white truncate">{slotBeer.name}</div>
+                        <div className="font-bold text-sm text-white truncate">
+                          {slotBeer.name}
+                        </div>
                         <div className="text-xs font-mono text-gray-400 mt-1">
                           0.5 л • {Math.round(slotBeer.price_per_liter * 0.5)} ₽
                         </div>
@@ -131,20 +142,29 @@ export const BoxBuilderPage: React.FC<BoxBuilderPageProps> = ({ beers }) => {
               ))}
             </div>
 
-           
             <div className="grid grid-cols-3 gap-4 mt-6 pt-6 border-t border-[#262626] font-mono">
               <div>
-                <div className="text-[10px] text-gray-500">СРЕДНЯЯ КРЕПОСТЬ</div>
-                <div className="text-xl font-black text-white">{avgAbv}% ABV</div>
+                <div className="text-[10px] text-gray-500">
+                  СРЕДНЯЯ КРЕПОСТЬ
+                </div>
+                <div className="text-xl font-black text-white">
+                  {avgAbv}% ABV
+                </div>
               </div>
               <div>
                 <div className="text-[10px] text-gray-500">СРЕДНЯЯ ГОРЕЧЬ</div>
-                <div className="text-xl font-black text-[#76B900]">{avgIbu} IBU</div>
+                <div className="text-xl font-black text-[#76B900]">
+                  {avgIbu} IBU
+                </div>
               </div>
               <div>
                 <div className="text-[10px] text-gray-500">ИТОГО ЗА БОКС</div>
                 <div className="text-xl font-black text-white">
-                  {isComplete && <span className="text-xs text-gray-500 line-through mr-1.5">{rawPrice}</span>}
+                  {isComplete && (
+                    <span className="text-xs text-gray-500 line-through mr-1.5">
+                      {rawPrice}
+                    </span>
+                  )}
                   {finalPrice} ₽
                 </div>
               </div>
@@ -161,7 +181,6 @@ export const BoxBuilderPage: React.FC<BoxBuilderPageProps> = ({ beers }) => {
           </div>
         </div>
 
-        
         <div className="lg:col-span-5 space-y-3">
           <h3 className="font-mono text-xs text-gray-400 uppercase mb-2">
             ДОСТУПНЫЕ РЕЛИЗЫ (КЛИКНИТЕ ДЛЯ ДОБАВЛЕНИЯ В СЛОТ):
@@ -186,8 +205,7 @@ export const BoxBuilderPage: React.FC<BoxBuilderPageProps> = ({ beers }) => {
                 onClick={() => addBeerToSlot(beer)}
                 className="px-3 py-2 rounded-lg bg-[#76B900]/15 hover:bg-[#76B900] disabled:opacity-30 text-[#76B900] hover:text-black font-bold text-xs flex items-center gap-1 transition-colors"
               >
-                <Plus className="w-4 h-4" />
-                В слот
+                <Plus className="w-4 h-4" />В слот
               </button>
             </motion.div>
           ))}

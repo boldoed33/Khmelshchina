@@ -1,6 +1,6 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { User, CartItem, Beer } from '../types';
-import { api } from '../api/client';
+import React, { createContext, useContext, useState, useEffect } from "react";
+import { User, CartItem, Beer } from "../types";
+import { api } from "../api/client";
 
 interface StoreContextType {
   user: User | null;
@@ -21,24 +21,28 @@ interface StoreContextType {
 
 const StoreContext = createContext<StoreContextType | null>(null);
 
-export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
   const [user, setUser] = useState<User | null>(null);
-  const [token, setToken] = useState<string | null>(localStorage.getItem('khmel_token'));
+  const [token, setToken] = useState<string | null>(
+    localStorage.getItem("khmel_token"),
+  );
   const [cart, setCart] = useState<CartItem[]>(() => {
-    const saved = localStorage.getItem('khmel_cart');
+    const saved = localStorage.getItem("khmel_cart");
     return saved ? JSON.parse(saved) : [];
   });
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
 
   useEffect(() => {
-    localStorage.setItem('khmel_cart', JSON.stringify(cart));
+    localStorage.setItem("khmel_cart", JSON.stringify(cart));
   }, [cart]);
 
   const refreshUser = async () => {
-    if (!localStorage.getItem('khmel_token')) return;
+    if (!localStorage.getItem("khmel_token")) return;
     try {
-      const res = await api.get<User>('/auth/me');
+      const res = await api.get<User>("/auth/me");
       setUser(res.data);
     } catch {
       logoutUser();
@@ -50,20 +54,22 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   const loginUser = (newToken: string, newUser: User) => {
-    localStorage.setItem('khmel_token', newToken);
+    localStorage.setItem("khmel_token", newToken);
     setToken(newToken);
     setUser(newUser);
   };
 
   const logoutUser = () => {
-    localStorage.removeItem('khmel_token');
+    localStorage.removeItem("khmel_token");
     setToken(null);
     setUser(null);
   };
 
   const addToCart = (beer: Beer, volume_l: number) => {
     setCart((prev) => {
-      const idx = prev.findIndex((i) => i.beer.id === beer.id && i.volume_l === volume_l);
+      const idx = prev.findIndex(
+        (i) => i.beer.id === beer.id && i.volume_l === volume_l,
+      );
       if (idx > -1) {
         const updated = [...prev];
         updated[idx].quantity += 1;
@@ -74,7 +80,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const removeFromCart = (beerId: number, volume_l: number) => {
-    setCart((prev) => prev.filter((i) => !(i.beer.id === beerId && i.volume_l === volume_l)));
+    setCart((prev) =>
+      prev.filter((i) => !(i.beer.id === beerId && i.volume_l === volume_l)),
+    );
   };
 
   const updateQuantity = (beerId: number, volume_l: number, delta: number) => {
@@ -86,7 +94,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           }
           return item;
         })
-        .filter((item) => item.quantity > 0)
+        .filter((item) => item.quantity > 0),
     );
   };
 
@@ -118,6 +126,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
 export const useStore = () => {
   const ctx = useContext(StoreContext);
-  if (!ctx) throw new Error('useStore должен использоваться внутри StoreProvider');
+  if (!ctx)
+    throw new Error("useStore должен использоваться внутри StoreProvider");
   return ctx;
 };

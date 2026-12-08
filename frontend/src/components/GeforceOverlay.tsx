@@ -1,7 +1,7 @@
-import React, { useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, Zap, Gauge, Thermometer, Droplets, Cpu } from 'lucide-react';
-import { Tap } from '../types';
+import React, { useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X, Zap, Gauge, Thermometer, Droplets, Cpu } from "lucide-react";
+import { Tap } from "../types";
 
 interface GeforceOverlayProps {
   isOpen: boolean;
@@ -20,23 +20,31 @@ export const GeforceOverlay: React.FC<GeforceOverlayProps> = ({
   ocMode,
   setOcMode,
 }) => {
- 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.altKey && (e.key.toLowerCase() === 'z' || e.key.toLowerCase() === 'я')) {
+      if (
+        e.altKey &&
+        (e.key.toLowerCase() === "z" || e.key.toLowerCase() === "я")
+      ) {
         e.preventDefault();
         onToggle();
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onToggle]);
 
-  const totalRemaining = taps.reduce((acc, t) => acc + t.remaining_volume_l, 0).toFixed(1);
-  const totalCapacity = taps.reduce((acc, t) => acc + t.total_volume_l, 0).toFixed(1);
+  const totalRemaining = taps
+    .reduce((acc, t) => acc + t.remaining_volume_l, 0)
+    .toFixed(1);
+  const totalCapacity = taps
+    .reduce((acc, t) => acc + t.total_volume_l, 0)
+    .toFixed(1);
   const avgTemp = taps.length
-    ? (taps.reduce((acc, t) => acc + t.temperature_c, 0) / taps.length).toFixed(1)
-    : '4.5';
+    ? (taps.reduce((acc, t) => acc + t.temperature_c, 0) / taps.length).toFixed(
+        1,
+      )
+    : "4.5";
 
   return (
     <AnimatePresence>
@@ -63,27 +71,37 @@ export const GeforceOverlay: React.FC<GeforceOverlayProps> = ({
                   <h2 className="font-display text-lg font-black uppercase text-white">
                     KHMELSHCHINA OVERLAY
                   </h2>
-                  <p className="text-xs text-white">Системный мониторинг варочного ядра • Alt + Z</p>
+                  <p className="text-xs text-white">
+                    Системный мониторинг варочного ядра • Alt + Z
+                  </p>
                 </div>
               </div>
-              <button onClick={onClose} className="p-2 rounded-lg bg-[#1A1A1A] hover:bg-[#262626] text-white">
+              <button
+                onClick={onClose}
+                className="p-2 rounded-lg bg-[#1A1A1A] hover:bg-[#262626] text-white"
+              >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            
             <div className="grid grid-cols-3 gap-3">
               <div className="bg-black border border-[#262626] rounded-xl p-3.5">
                 <div className="flex items-center gap-1.5 text-xs text-white mb-1">
-                  <Droplets className="w-3.5 h-3.5 text-[#76B900]" /> Объем в сети
+                  <Droplets className="w-3.5 h-3.5 text-[#76B900]" /> Объем в
+                  сети
                 </div>
-                <div className="text-xl font-black text-[#76B900]">{totalRemaining} л</div>
-                <div className="text-[11px] text-white">из {totalCapacity} л</div>
+                <div className="text-xl font-black text-[#76B900]">
+                  {totalRemaining} л
+                </div>
+                <div className="text-[11px] text-white">
+                  из {totalCapacity} л
+                </div>
               </div>
 
               <div className="bg-black border border-[#262626] rounded-xl p-3.5">
                 <div className="flex items-center gap-1.5 text-xs text-white mb-1">
-                  <Thermometer className="w-3.5 h-3.5 text-cyan-400" /> Охлаждение
+                  <Thermometer className="w-3.5 h-3.5 text-cyan-400" />{" "}
+                  Охлаждение
                 </div>
                 <div className="text-xl font-black text-white">{avgTemp}°C</div>
                 <div className="text-[11px] text-white">Стабильный контур</div>
@@ -93,8 +111,12 @@ export const GeforceOverlay: React.FC<GeforceOverlayProps> = ({
                 <div className="flex items-center gap-1.5 text-xs text-white mb-1">
                   <Gauge className="w-3.5 h-3.5 text-[#76B900]" /> Поток данных
                 </div>
-                <div className="text-xl font-black text-white">{ocMode ? '144 FPS' : '60 FPS'}</div>
-                <div className="text-[11px] text-[#76B900]">{ocMode ? 'РАЗГОН OC' : 'ШТАТНЫЙ'}</div>
+                <div className="text-xl font-black text-white">
+                  {ocMode ? "144 FPS" : "60 FPS"}
+                </div>
+                <div className="text-[11px] text-[#76B900]">
+                  {ocMode ? "РАЗГОН OC" : "ШТАТНЫЙ"}
+                </div>
               </div>
             </div>
 
@@ -106,18 +128,19 @@ export const GeforceOverlay: React.FC<GeforceOverlayProps> = ({
                   Экстремальный разгон (OC Mode)
                 </div>
                 <p className="text-xs text-white mt-0.5">
-                  Ускоряет импульсы платы в 2.5 раза и усиливает неоновую подсветку интерфейса.
+                  Ускоряет импульсы платы в 2.5 раза и усиливает неоновую
+                  подсветку интерфейса.
                 </p>
               </div>
               <button
                 onClick={() => setOcMode(!ocMode)}
                 className={`px-4 py-2.5 rounded-xl font-extrabold text-xs uppercase transition-all shrink-0 ${
                   ocMode
-                    ? 'bg-[#76B900] text-black shadow-nv-glow'
-                    : 'bg-[#1A1A1A] text-white border border-[#262626] hover:border-[#76B900]'
+                    ? "bg-[#76B900] text-black shadow-nv-glow"
+                    : "bg-[#1A1A1A] text-white border border-[#262626] hover:border-[#76B900]"
                 }`}
               >
-                {ocMode ? 'Включен' : 'Активировать'}
+                {ocMode ? "Включен" : "Активировать"}
               </button>
             </div>
           </motion.div>

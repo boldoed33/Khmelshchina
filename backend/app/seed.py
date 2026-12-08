@@ -11,7 +11,9 @@ async def seed_data():
 
     async with AsyncSessionLocal() as session:
         # Проверяем, не заполнена ли уже БД
-        existing_user = await session.execute(select(User).where(User.username == "admin"))
+        existing_user = await session.execute(
+            select(User).where(User.username == "admin")
+        )
         if existing_user.scalar_one_or_none():
             print("⚠️ База данных уже инициализирована. Пропускаем сидинг.")
             return
@@ -107,15 +109,57 @@ async def seed_data():
             ),
         ]
         session.add_all(beers)
-        await session.flush()  
+        await session.flush()
 
         taps = [
-            Tap(tap_number=1, beer_id=beers[0].id, total_volume_l=30.0, remaining_volume_l=18.5, temperature_c=6.5, status=TapStatus.ONLINE),
-            Tap(tap_number=2, beer_id=beers[1].id, total_volume_l=30.0, remaining_volume_l=24.0, temperature_c=5.0, status=TapStatus.ONLINE),
-            Tap(tap_number=3, beer_id=beers[2].id, total_volume_l=30.0, remaining_volume_l=9.2, temperature_c=4.8, status=TapStatus.ONLINE),
-            Tap(tap_number=4, beer_id=beers[3].id, total_volume_l=50.0, remaining_volume_l=42.5, temperature_c=4.0, status=TapStatus.ONLINE),
-            Tap(tap_number=5, beer_id=beers[4].id, total_volume_l=50.0, remaining_volume_l=12.0, temperature_c=4.2, status=TapStatus.COOLING),
-            Tap(tap_number=6, beer_id=beers[5].id, total_volume_l=30.0, remaining_volume_l=27.5, temperature_c=4.5, status=TapStatus.ONLINE),
+            Tap(
+                tap_number=1,
+                beer_id=beers[0].id,
+                total_volume_l=30.0,
+                remaining_volume_l=18.5,
+                temperature_c=6.5,
+                status=TapStatus.ONLINE,
+            ),
+            Tap(
+                tap_number=2,
+                beer_id=beers[1].id,
+                total_volume_l=30.0,
+                remaining_volume_l=24.0,
+                temperature_c=5.0,
+                status=TapStatus.ONLINE,
+            ),
+            Tap(
+                tap_number=3,
+                beer_id=beers[2].id,
+                total_volume_l=30.0,
+                remaining_volume_l=9.2,
+                temperature_c=4.8,
+                status=TapStatus.ONLINE,
+            ),
+            Tap(
+                tap_number=4,
+                beer_id=beers[3].id,
+                total_volume_l=50.0,
+                remaining_volume_l=42.5,
+                temperature_c=4.0,
+                status=TapStatus.ONLINE,
+            ),
+            Tap(
+                tap_number=5,
+                beer_id=beers[4].id,
+                total_volume_l=50.0,
+                remaining_volume_l=12.0,
+                temperature_c=4.2,
+                status=TapStatus.COOLING,
+            ),
+            Tap(
+                tap_number=6,
+                beer_id=beers[5].id,
+                total_volume_l=30.0,
+                remaining_volume_l=27.5,
+                temperature_c=4.5,
+                status=TapStatus.ONLINE,
+            ),
         ]
         session.add_all(taps)
 

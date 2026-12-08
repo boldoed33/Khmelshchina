@@ -1,9 +1,12 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, Sparkles } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X, Sparkles } from "lucide-react";
 
 const TOTAL_ADS = 10;
-const AD_IMAGES = Array.from({ length: TOTAL_ADS }, (_, i) => `/ads/ad${i + 1}.jpg`);
+const AD_IMAGES = Array.from(
+  { length: TOTAL_ADS },
+  (_, i) => `/ads/ad${i + 1}.jpg`,
+);
 
 export const PromoPopup: React.FC = () => {
   const [currentImage, setCurrentImage] = useState<string | null>(null);
@@ -34,7 +37,7 @@ export const PromoPopup: React.FC = () => {
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.94 }}
-            transition={{ duration: 0.35, ease: 'easeOut' }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
             className="w-full h-full bg-[#141414] border-2 border-[#76B900]/70 rounded-3xl overflow-hidden shadow-nv-glow-strong relative"
           >
             {!imgError ? (

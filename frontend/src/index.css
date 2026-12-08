@@ -4,33 +4,31 @@
 
 @layer base {
   body {
-    background-color: #0B0B0B;
-    color: #FFFFFF;
+    background-color: #0b0b0b;
+    color: #ffffff;
     overflow-x: hidden;
   }
 }
 
-
 .nv-grid-bg {
   background-size: 40px 40px;
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(118, 185, 0, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(118, 185, 0, 0.06) 1px, transparent 1px);
 }
-
 
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B0B0B;
+  background: #0b0b0b;
 }
 ::-webkit-scrollbar-thumb {
   background: #262626;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #76B900;
+  background: #76b900;
 }
 
 .font-mono {
@@ -38,8 +36,9 @@
   letter-spacing: 0.01em;
 }
 
-
-.text-\[10px\], .text-\[11px\], .text-xs {
+.text-\[10px\],
+.text-\[11px\],
+.text-xs {
   letter-spacing: 0.02em;
 }
 

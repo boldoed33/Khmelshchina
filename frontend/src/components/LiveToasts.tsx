@@ -1,13 +1,13 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Activity, RefreshCw, Droplets, X } from 'lucide-react';
-import { Tap } from '../types';
+import React, { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Activity, RefreshCw, Droplets, X } from "lucide-react";
+import { Tap } from "../types";
 
 interface ToastEvent {
   id: string;
   title: string;
   text: string;
-  type: 'pour' | 'refill';
+  type: "pour" | "refill";
 }
 
 interface LiveToastsProps {
@@ -38,11 +38,13 @@ export const LiveToasts: React.FC<LiveToastsProps> = ({ taps }) => {
         const isRefill = diff > 0;
         const newToast: ToastEvent = {
           id: `${tap.tap_number}-${Date.now()}-${Math.random()}`,
-          title: isRefill ? `Кран ${tap.tap_number}: новая кега` : `Кран ${tap.tap_number}: розлив ${Math.abs(diff)} л`,
+          title: isRefill
+            ? `Кран ${tap.tap_number}: новая кега`
+            : `Кран ${tap.tap_number}: розлив ${Math.abs(diff)} л`,
           text: isRefill
             ? `Подключена полная кега «${tap.beer.name}» (${currVol} л)`
             : `${tap.beer.name} • Остаток в кеге: ${currVol} л`,
-          type: isRefill ? 'refill' : 'pour',
+          type: isRefill ? "refill" : "pour",
         };
 
         setToasts((prev) => [newToast, ...prev].slice(0, 3));
@@ -68,17 +70,25 @@ export const LiveToasts: React.FC<LiveToastsProps> = ({ taps }) => {
             className="pointer-events-auto bg-[#121212]/95 backdrop-blur-md border border-[#76B900]/60 rounded-xl p-3.5 shadow-nv-glow flex items-start gap-3"
           >
             <div className="p-2 rounded-lg bg-[#76B900]/15 text-[#76B900] shrink-0 mt-0.5">
-              {toast.type === 'refill' ? <RefreshCw className="w-4 h-4" /> : <Droplets className="w-4 h-4" />}
+              {toast.type === "refill" ? (
+                <RefreshCw className="w-4 h-4" />
+              ) : (
+                <Droplets className="w-4 h-4" />
+              )}
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#76B900] uppercase">
                 <Activity className="w-3 h-3" />
                 {toast.title}
               </div>
-              <p className="text-xs text-white mt-0.5 leading-snug">{toast.text}</p>
+              <p className="text-xs text-white mt-0.5 leading-snug">
+                {toast.text}
+              </p>
             </div>
             <button
-              onClick={() => setToasts((prev) => prev.filter((i) => i.id !== toast.id))}
+              onClick={() =>
+                setToasts((prev) => prev.filter((i) => i.id !== toast.id))
+              }
               className="text-white/70 hover:text-white"
             >
               <X className="w-3.5 h-3.5" />

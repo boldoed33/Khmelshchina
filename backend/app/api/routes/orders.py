@@ -1,7 +1,7 @@
 import random
 import string
 import traceback
-from typing import List, Optional
+from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy import select
@@ -9,22 +9,10 @@ from sqlalchemy.orm import selectinload
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import get_db
 from app.models.models import Order, OrderItem, Beer, User, Tap, OrderStatus
+from app.schemas.schemas import OrderCreate
 from app.api.deps import get_current_user_optional, get_current_user, get_current_admin
 
 router = APIRouter(prefix="/orders", tags=["Orders"])
-
-
-class ItemIn(BaseModel):
-    beer_id: int
-    volume_l: float
-    quantity: int
-
-
-class OrderIn(BaseModel):
-    customer_name: str
-    customer_phone: str
-    pickup_time: str
-    items: List[ItemIn]
 
 
 class StatusIn(BaseModel):
@@ -45,7 +33,9 @@ def _parse_status(raw: str) -> OrderStatus:
 
 
 def _serialize_order(order: Order) -> dict:
-    status_str = order.status.value if hasattr(order.status, "value") else str(order.status)
+    status_str = (
+        order.status.value if hasattr(order.status, "value") else str(order.status)
+    ).lower()
     return {
         "id": order.id,
         "order_code": order.order_code,
@@ -60,7 +50,13 @@ def _serialize_order(order: Order) -> dict:
                 "id": item.id,
                 "beer_id": item.beer_id,
                 "beer_name": item.beer.name if item.beer else "Релиз",
-                "beer_series": item.beer.series if item.beer else "RTX",
+                "beer_series": (
+                    item.beer.series.value
+                    if hasattr(item.beer.series, "value")
+                    else str(item.beer.series)
+                ).upper()
+                if item.beer
+                else "RTX",
                 "volume_l": item.volume_l,
                 "quantity": item.quantity,
                 "unit_price": item.unit_price,
@@ -73,14 +69,11 @@ def _serialize_order(order: Order) -> dict:
 @router.post("")
 @router.post("/", include_in_schema=False)
 async def create_order(
-    payload: OrderIn,
+    payload: OrderCreate,
     db: AsyncSession = Depends(get_db),
     current_user: Optional[User] = Depends(get_current_user_optional),
 ):
     try:
-        if not payload.items:
-            raise HTTPException(status_code=400, detail="Корзина пуста")
-
         total_bottles = sum(i.quantity for i in payload.items)
         raw_total = 0
         order_items = []
@@ -89,13 +82,17 @@ async def create_order(
             res = await db.execute(select(Beer).where(Beer.id == item.beer_id))
             beer = res.scalar_one_or_none()
             if not beer:
-                raise HTTPException(status_code=404, detail=f"Сорт с ID {item.beer_id} не найден")
+                raise HTTPException(
+                    status_code=404, detail=f"Сорт с ID {item.beer_id} не найден"
+                )
 
             needed_liters = round(item.volume_l * item.quantity, 2)
             tap_res = await db.execute(select(Tap).where(Tap.beer_id == beer.id))
             tap = tap_res.scalar_one_or_none()
             if tap:
-                tap.remaining_volume_l = max(0.0, round(tap.remaining_volume_l - needed_liters, 2))
+                tap.remaining_volume_l = max(
+                    0.0, round(tap.remaining_volume_l - needed_liters, 2)
+                )
 
             unit_price = round(beer.price_per_liter * item.volume_l)
             raw_total += unit_price * item.quantity
@@ -140,7 +137,7 @@ async def create_order(
     except Exception as exc:
         await db.rollback()
         traceback.print_exc()
-        raise HTTPException(status_code=400, detail=f"Ошибка сервера: {exc}")
+        raise HTTPException(status_code=400, detail=f"Ошибка оформления: {exc}")
 
 
 @router.get("/my")

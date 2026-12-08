@@ -30,9 +30,13 @@ async def live_tap_telemetry_simulator():
                     tap.status = TapStatus.ONLINE
                 elif tap.status == TapStatus.ONLINE:
                     poured = random.choice([0.5, 1.0, 1.5])
-                    tap.remaining_volume_l = round(max(0.0, tap.remaining_volume_l - poured), 1)
+                    tap.remaining_volume_l = round(
+                        max(0.0, tap.remaining_volume_l - poured), 1
+                    )
                     delta_temp = random.choice([-0.1, 0.0, 0.1])
-                    tap.temperature_c = round(max(3.5, min(7.0, tap.temperature_c + delta_temp)), 1)
+                    tap.temperature_c = round(
+                        max(3.5, min(7.0, tap.temperature_c + delta_temp)), 1
+                    )
 
                 await session.commit()
         except Exception as e:
